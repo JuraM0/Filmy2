@@ -4,20 +4,27 @@ from data import filmy
 app = Flask(__name__)
 
 
-@app.route('/')
+
+@app.route("/")
 def home():
     return "Hello, World!"
 
 
 @app.route('/filmy')
 def get_filmy():
-    hledat = request.args.get('hledat', '')
+    hledat = request.args.get("hledat", "")
     filtr_filmy = []
     for film in filmy.values():
-        if hledat in film['nazev']:
+        if hledat in film["nazev"]:
             filtr_filmy.append(film)
-    return render_template('filmy.html', filmy=filtr_filmy)
+
+    zanry = []
+    for film in filmy.values():
+        if film["zanr"] not in zanry:
+            zanry.append(film["zanr"])
+
+    return render_template("filmy.html", filmy=filtr_filmy, zanry=zanry)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run(debug=True)
